@@ -1,10 +1,22 @@
-# 🚨 Disaster Response AI Agent
+<!-- readme-refresh 2026-11 -->
+<div align="center">
 
+# 🚨 Disaster Response Assistant
+
+**An emergency-guidance chat assistant**
+
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /> <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" /> <img src="https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude" />
+
+</div>
+
+## ✨ Highlights
+
+- Live web search for current disaster information
+- Conversation memory and severity scoring
+- Built-in safety protocols when offline
+
+<!-- body -->
 > **An AI-powered disaster monitoring and emergency response coordination system — combining Claude, real-time web search, conversation memory and a disaster tracker into one safety assistant.**
-
-![Python](https://img.shields.io/badge/Python-3.10+-blue?style=flat-square&logo=python)
-![Streamlit](https://img.shields.io/badge/Streamlit-Latest-red?style=flat-square&logo=streamlit)
-![Claude AI](https://img.shields.io/badge/Claude-Opus%205.5-orange?style=flat-square)
 
 **Live demo:** [disaster-management-ms.streamlit.app](https://disaster-management-ms.streamlit.app)
 
@@ -213,9 +225,13 @@ This tool is for **information and coordination purposes only**. Always follow o
 
 **Mokshit Sharma**
 B.Tech + M.Tech (Dual Degree) — AI & Data Science | DAVV, Indore
-📧 mokshitsharmalaptop@gmail.com | 🌐 [mokshitsharma27.vercel.app](https://mokshitsharma27.vercel.app)
+📧 sharman48520@gmail.com | 🌐 [mokshitsharma27.vercel.app](https://mokshitsharma27.vercel.app)
 🔗 [LinkedIn](https://linkedin.com/in/mokshit-sharma-75b5ab305) | 💻 [GitHub](https://github.com/Mokshitsharma)
 
 ---
 
 ⭐ Star this repo if you found it useful!
+
+---
+
+<div align="center"><sub>Built by <a href="https://github.com/Mokshitsharma">Mokshit Sharma</a> · <a href="https://mokshitsharma27.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/mokshit-sharma-75b5ab305">LinkedIn</a></sub></div>

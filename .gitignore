@@ -70,3 +70,23 @@ tmp/
 # OS
 Thumbs.db
 .DS_Store
+# Security hardening
+.env*
+!.env.example
+*.pem
+*.key
+serviceAccountKey.json
+google-services.json
+GoogleService-Info.plist
+firebase-applet-config.json
+*.pyc
+node_modules/
+*.pt
+*.pkl
+*.joblib
+*.h5
+*.onnx
+*.zip
+
+# private working notes
+brain/
