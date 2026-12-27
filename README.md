@@ -9,6 +9,13 @@
 
 </div>
 
+<!-- headline -->
+- Live web search, severity scoring and **6** built-in offline safety protocols
+- Emergency contacts for **6** countries and regions
+
+[**Live demo**](https://disaster-management-ms.streamlit.app/) · [**Research notes**](docs/RESEARCH_NOTES.md)
+<!-- /headline -->
+
 ## ✨ Highlights
 
 - Live web search for current disaster information
@@ -192,17 +199,6 @@ Open browser at **http://localhost:8501**
 1. Always use environment variables — never hardcode API keys in source files
 2. Add `.env` to `.gitignore` before your first commit
 3. For cloud deployment, use Streamlit Secrets or environment variables in your hosting platform
-
----
-
-## 🔮 Future Improvements
-
-1. **Real disaster API integration** — connect to USGS Earthquake API, FIRMS (NASA wildfire), GDACS for live global disaster feeds
-2. **SMS/Email alert system** — push notifications via Twilio when disasters are detected near user's location
-3. **Predictive risk modeling** — ML model to predict disaster severity escalation based on historical patterns
-4. **Multi-language support** — translate emergency guidance into Hindi, Spanish, French for broader reach
-5. **Mobile app** — React Native wrapper for offline-first emergency guidance on smartphones
-6. **Advanced mapping** — Folium/Plotly with real-time disaster polygon overlays and evacuation routes
 
 ---
 
