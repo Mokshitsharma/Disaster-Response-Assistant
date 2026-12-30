@@ -10,7 +10,8 @@
 </div>
 
 <!-- headline -->
-- Live web search, severity scoring and **6** built-in offline safety protocols
+- Real events from **GDACS** (United Nations and European Commission) and **USGS** on one map, scored by severity, with no key
+- **9** built-in safety guides in English and Hindi that work offline, and Claude with web search for everything else
 - Emergency contacts for **6** countries and regions
 
 [**Live demo**](https://disaster-management-ms.streamlit.app/) · [**Research notes**](docs/RESEARCH_NOTES.md)
@@ -18,15 +19,12 @@
 
 ## ✨ Highlights
 
-- Live web search for current disaster information
-- Conversation memory and severity scoring
-- Built-in safety protocols when offline
+- Live world map of earthquakes, cyclones, floods, wildfires, volcanoes and droughts, refreshed every 10 minutes
+- "Near a place": type a city and see what is happening within 500 km
+- Ask in English or Hindi; without an API key the answers come from the live feeds and the built-in guides
+- The same earthquake from two agencies is shown once, at the more serious level
 
 <!-- body -->
-> **An AI-powered disaster monitoring and emergency response coordination system — combining Claude, real-time web search, conversation memory and a disaster tracker into one safety assistant.**
-
-**Live demo:** [disaster-management-ms.streamlit.app](https://disaster-management-ms.streamlit.app)
-
 ---
 
 ## 📌 Problem Statement
@@ -45,160 +43,64 @@ The result: delayed decisions, panic, and preventable harm.
 
 ## 💡 My Solution
 
-The **Disaster Response AI Agent** is a full-stack AI application that combines:
+One screen that joins three things people need in a crisis:
 
-- **Claude (Claude Opus 5.5 by default, through the official Anthropic SDK)** — for context-aware disaster guidance in natural language
-- **Real-time web search** — Anthropic's server-side `web_search` tool looks up current disaster information when a question needs it
-- **Conversation memory** — maintains full session history for multi-turn emergency consultations
-- **Data deduplication** — prevents duplicate disaster entries via a dedicated deduplication engine
-- **Severity classification** — scores disasters as Critical / High / Medium / Low with automated recommendations
-- **Disaster tracker view** — tracked incidents (sample data) with type, location, coordinates and severity
-- **Built-in fallback system** — 6 keyword-triggered safety protocols plus a general response, used when no API key is set or the API is unavailable
+1. **What is happening**: official alerts from GDACS and USGS, with severity, advice, time and a link to the report
+2. **What to do**: short, numbered safety steps for earthquake, tsunami, cyclone, tornado, flood, fire, heatwave,
+   emergency kit and evacuation
+3. **Answers**: Claude gets the live event list with every question, can search the web, and is told never to invent an
+   event, a number or a shelter
 
----
-
-## 📊 Metrics & Capabilities
-
-| Feature | Details |
-|---|---|
-| **Disaster Types Supported** | Earthquake, Wildfire, Flood, Hurricane, Tornado, Tsunami, and more |
-| **Severity Levels** | Critical (4) / High (3) / Medium (2) / Low (1) — auto-scored |
-| **Fallback Protocols** | 6 keyword-triggered templates (earthquake, wildfire, flood, emergency kit, evacuation, active disasters) plus a general response |
-| **Emergency Contacts** | 6 countries pre-loaded (USA, Europe, UK, Australia, India, Canada) |
-| **Context Memory** | Up to 100 messages retained per session |
-| **Response Timeout** | 120 seconds, then the built-in protocols |
-| **API Model** | `claude-opus-5-5` (change with `CLAUDE_MODEL`) with the `web_search_20260209` tool |
+Every step has a fallback. If one feed fails, the other still shows and the app says so. If Claude is not available, the
+built-in guides answer.
 
 ---
 
-## 🛠️ Skills & Tech Stack
+## 📊 Severity
 
-| Category | Tools |
-|---|---|
-| Language | Python 3.10+ |
-| Web UI | Streamlit (responsive, light theme, 3D effects, animations) |
-| AI Model | Claude Opus 5.5 (Anthropic API), configurable |
-| Web Search | Anthropic `web_search_20260209` server tool |
-| API Layer | Official `anthropic` Python SDK |
-| Memory | Custom conversation history manager (`memory.py`) |
-| Deduplication | Custom disaster deduplication engine (`depuce.py`) |
-| Utilities | Custom severity analyzer, emergency contact system (`utils.py`) |
-| Environment | `.env` + `python-dotenv` for secure API key management |
-| Dev Environment | VS Code Dev Containers (`.devcontainer`) |
-| Setup | `setup.sh` for one-command environment setup |
-
----
-
-## 📂 Dataset Details
-
-This project uses **live, real-time data** — not a static dataset:
-
-| Source | Type | Details |
+| Level | When | Advice |
 |---|---|---|
-| **Anthropic web search** | Live web results | Current disaster news, USGS earthquake feeds, weather alerts |
-| **Built-in fallback data** | Static templates | 6 keyword-triggered safety protocols (earthquake, wildfire, flood, etc.) plus a general response |
-| **Sample disaster tracker** | In-memory | Sample incidents (for example an earthquake in California and a wildfire in New South Wales) with lat/lng |
-| **Emergency contacts** | Static | 6-country emergency number database |
+| **Critical** | Red alert from GDACS or USGS | Follow official orders now. Be ready to leave at once. |
+| **High** | Orange alert, or magnitude 7+ before an alert is out | Prepare to leave and watch official alerts closely. |
+| **Medium** | Yellow USGS alert, or magnitude 6+ | Stay informed and check your emergency plan. |
+| **Low** | Everything else | No special action. Watch for updates. |
 
 ---
 
-## 🗂️ Folder Structure
+## ⚙️ Architecture
 
 ```
-Disaster-Management-System/
-├── main.py              # Streamlit UI — chat interface, map view, analytics dashboard
-├── tools.py             # Claude API integration + web search + fallback responses
-├── memory.py            # Conversation history management (session state)
-├── utils.py             # Utility functions — input validation, formatting
-├── depuce.py            # Disaster data deduplication engine
-├── requirements.txt     # Python dependencies
-├── setup.sh             # One-command environment setup script
-├── .env.example         # API key template (never commit actual keys)
-├── .gitignore           # Excludes .env and sensitive files
-├── .devcontainer/       # VS Code Dev Container configuration
-└── README.md
+feeds.py      GDACS + USGS -> one event format -> remove duplicates -> sort by severity and time
+guidance.py   safety steps in English and Hindi, emergency numbers
+assistant.py  question + live events -> Claude with web search -> or guides and feeds when it is not available
+main.py       Streamlit: Ask, Live events, Safety steps
 ```
 
----
-
-## ⚙️ System Architecture
-
-```
-Step 1  → User opens Streamlit app → selects Chat / Map / Analytics tab
-Step 2  → User types natural language query ("What should I do during a flood?")
-Step 3  → tools.py sends message + conversation history to Claude through the Anthropic SDK
-Step 4  → Claude decides: answer directly OR use the web_search tool
-Step 5  → If web search: Claude fetches live disaster news/updates from the web
-Step 6  → Claude generates structured, safety-focused response
-Step 7  → memory.py appends exchange to session history (up to 100 messages)
-Step 8  → If API fails: generate_fallback_response() matches keywords → returns protocol
-Step 9  → depuce.py checks incoming disaster data for duplicates before adding to tracker
-Step 10 → analyze_disaster_severity() scores event → Critical/High/Medium/Low + recommendation
-Step 11 → Disaster tracker view lists incidents with coordinates and severity badges
-Step 12 → Analytics view shows active and monitored counts and response metrics
-```
-
----
-
-## 🔍 Why This Tech Stack?
-
-| Choice | Reason |
-|---|---|
-| **Claude Opus 5.5** | Strong reasoning for structured, safety-critical responses; native tool use and server-side web search |
-| **web_search tool** | Real-time disaster information without managing external APIs separately |
-| **Streamlit** | Fastest path to a production-looking UI; no frontend code required |
-| **Custom memory.py** | Claude has no built-in session memory — manual history management is required for multi-turn conversations |
-| **Fallback system** | Life-safety apps cannot rely solely on API availability — offline protocols are essential |
-| **python-dotenv** | Industry best practice for API key management — never hardcode secrets |
-| **Dev Containers** | Reproducible development environment — any contributor gets identical setup in one command |
+**Tech stack:** Python, Streamlit, Claude (Anthropic SDK, server-side web search), GDACS API, USGS feeds, Open-Meteo
+geocoding, pytest.
 
 ---
 
 ## 🚀 Getting Started
 
-### Prerequisites
-- Python 3.10+ (the dev container uses 3.11)
-- Anthropic API key ([get one here](https://console.anthropic.com))
-
-### Quick Setup
 ```bash
-git clone https://github.com/Mokshitsharma/Disaster-Management-System.git
-cd Disaster-Management-System
-bash setup.sh
-```
-
-### Manual Setup
-```bash
+git clone https://github.com/Mokshitsharma/Disaster-Response-Assistant.git
+cd Disaster-Response-Assistant
 pip install -r requirements.txt
-cp .env.example .env
-# Edit .env and add your API key:
-# ANTHROPIC_API_KEY=sk-ant-your-key-here
-```
-
-### Run
-```bash
 streamlit run main.py
 ```
-Open browser at **http://localhost:8501**
 
-### Example Queries
+It works at once, without a key. For AI answers, copy `.env.example` to `.env` and add your `ANTHROPIC_API_KEY`.
+
+Tests: `pip install -r requirements-dev.txt && pytest`. They run offline on saved answers from both feeds.
+
+### Example questions
+
 ```
-"What disasters are currently active worldwide?"
-"What should I do during an earthquake?"
-"Help me create an evacuation plan for my family"
-"What should be in my emergency kit?"
-"Search for recent wildfire news in California"
+What disasters are active right now?
+What should I do during an earthquake?
+बाढ़ में क्या करें?
 ```
-
----
-
-## 🔐 Security Notes
-
-> ⚠️ **Important:** The repo contains a `.env.example` file — **never commit your actual API key**. The `.gitignore` excludes `.env` automatically.
-
-1. Always use environment variables — never hardcode API keys in source files
-2. Add `.env` to `.gitignore` before your first commit
-3. For cloud deployment, use Streamlit Secrets or environment variables in your hosting platform
 
 ---
 

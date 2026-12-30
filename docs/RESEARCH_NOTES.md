@@ -2,11 +2,9 @@
 
 Detailed results, scope and next steps. The overview is in the [README](../README.md).
 
-## 🔮 Future Improvements
+## Limitations and future work
 
-1. **Real disaster API integration** — connect to USGS Earthquake API, FIRMS (NASA wildfire), GDACS for live global disaster feeds
-2. **SMS/Email alert system** — push notifications via Twilio when disasters are detected near user's location
-3. **Predictive risk modeling** — ML model to predict disaster severity escalation based on historical patterns
-4. **Multi-language support** — translate emergency guidance into Hindi, Spanish, French for broader reach
-5. **Mobile app** — React Native wrapper for offline-first emergency guidance on smartphones
-6. **Advanced mapping** — Folium/Plotly with real-time disaster polygon overlays and evacuation routes
+- GDACS covers events that may need international help. Small local floods or fires are not in the feeds.
+- Long events such as droughts and floods show the date of their latest update.
+- The Hindi guides were written for this project; have them checked by a disaster-management authority before official use.
+- Possible next steps: alerts by e-mail or SMS near a saved place, evacuation routes, more languages.
